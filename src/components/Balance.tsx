@@ -1,7 +1,7 @@
 import {useAppSelector} from "../app/hooks.ts";
 import Bank from "./Bank.tsx";
-import {getRandomIndex, names} from "../utils/constants.ts";
-import {useMemo} from "react";
+import {getBankName, getRandomIndex, names} from "../utils/constants.ts";
+import {useCallback} from "react";
 
 const Balance = () => {
     const balance = useAppSelector(state => state.balance)
@@ -11,13 +11,16 @@ const Balance = () => {
     // const info = useRef({name: 'Braavos'})
     const index = getRandomIndex(names.length);
     // const info = {name: names[index]};
-    const info = useMemo(() => ({name: names[index]}), [index]);
+    // const info = useMemo(() => ({name: names[index]}), [index]);
+    // const info = (index: number) => getBankName(index);
+    const info = useCallback((i: number) => getBankName(i), [index]);
+
 
     console.log(`Rendered Balance component ${index}`);
 
     return (
         <div className={'text-center text-uppercase'}>
-            <Bank info={info}/>
+            <Bank info={info} index={index}/>
             <h3 className={'text-5xl text-[whitesmoke]'}>{quote}</h3>
             <h2 className={'text-7xl text-[firebrick]'}>Balance = {balance}</h2>
         </div>
